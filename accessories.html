@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hard - الإكسسوارات</title>
+    <style>
+        /* إضافة خصائص لمنع الفراغ الجانبي وضمان الـ Fit */
+        html, body { 
+            overflow-x: hidden; 
+            width: 100%;
+            box-sizing: border-box;
+        }
+        *, *:before, *:after { box-sizing: inherit; }
+
+        body { font-family: Arial, sans-serif; background: #121212; margin: 0; padding: 0; color: #f0f0f0; direction: rtl; }
+        header { position: relative; text-align:center; padding:30px 0 10px 0; background:#1f1f1f; border-bottom: 2px solid #00eaff; margin-bottom: 15px;}
+        header h1 { color:#00eaff; font-size:35px; margin:0; text-shadow:0 0 10px #00eaff; }
+        .back-link { position: absolute; right: 15px; top: 15px; background: #00eaff; color: #000; font-weight: bold; padding: 5px 10px; border-radius: 8px; text-decoration: none; font-size: 12px; }
+        
+        .container { padding: 10px; width: 100%; }
+        .items { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 10px; width: 100%; }
+        
+        .item { background:#1e1e1e; padding:10px; border-radius:12px; text-align:center; border: 1px solid #333; display: flex; flex-direction: column; justify-content: space-between; }
+        .item img { width:100%; height:90px; object-fit:contain; border-radius:8px; background: #252525; }
+        .item h3 { color:#00eaff; margin:8px 0; font-size: 13px; height: 32px; overflow: hidden; line-height: 1.2; }
+        .price { color:#fff; font-size:14px; font-weight:bold; margin-bottom: 8px; }
+        .add-btn { width:100%; padding:8px 2px; border:none; border-radius:6px; font-weight:bold; cursor:pointer; font-size: 11px; background:#00eaff; color:black; }
+        
+        #hddModal { display: none; position: fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.9); z-index:2000; align-items:center; justify-content:center; }
+        .modal-box { background:#1e1e1e; padding:20px; border-radius:15px; border:2px solid #00eaff; text-align:center; width:85%; max-width:350px; }
+        .modal-btn { width:100%; padding:12px; margin:8px 0; border-radius:8px; border:none; font-weight:bold; cursor:pointer; }
+    </style>
+</head>
+<body>
+<header>
+    <a class="back-link" href="/">الرئيسية 🏠</a>
+    <h1>hard</h1>
+</header>
+<div class="container"><div class="items" id="itemsContainer"></div></div>
+
+<div id="hddModal">
+    <div class="modal-box">
+        <h3 id="modalHddName" style="color:#00eaff;">نوع الطلب؟</h3>
+        <button class="modal-btn" style="background:#00eaff; color:#000;" onclick="goToData()">طلب بالداتا (اختيار الألعاب) 🎮</button>
+        <button class="modal-btn" style="background:#444; color:#fff;" onclick="buyEmpty()">طلب هارد بدون داتا 📦</button>
+        <button onclick="closeModal()" style="background:none; border:none; color:red; margin-top:10px; cursor:pointer;">إلغاء</button>
+    </div>
+</div>
+
+<script>
+let currentHdd = null;
+
+fetch('/accessories.json').then(r => r.json()).then(data => {
+    const cont = document.getElementById('itemsContainer');
+    data.forEach(i => {
+        const isHdd = i.name.includes("هارد") || i.name.toLowerCase().includes("hdd");
+        const action = isHdd ? `openHddModal(${JSON.stringify(i)})` : `addToCart(${JSON.stringify(i)})`;
+        cont.innerHTML += `
+            <div class="item">
+                <img src="${i.image}" loading="lazy">
+                <h3>${i.name}</h3>
+                <div class="price">${i.price}</div>
+                <button class="add-btn" onclick='${action}'>شراء 🛒</button>
+            </div>`;
+    });
+});
+
+function openHddModal(item) {
+    let name = item.name.toLowerCase();
+    let maxGB = 465;
+    let match = name.match(/\d+/);
+    if (match) {
+        let cap = parseInt(match[0]);
+        if (name.includes("تيرا") || name.includes("tb")) maxGB = cap * 931;
+        else if (cap >= 320) maxGB = Math.round(cap * 0.93);
+    }
+    currentHdd = { ...item, maxGB: maxGB };
+    document.getElementById('modalHddName').innerText = item.name;
+    document.getElementById('hddModal').style.display = 'flex';
+}
+
+function closeModal() { document.getElementById('hddModal').style.display = 'none'; }
+
+function goToData() {
+    // نحتفظ بالسعر الأساسي للهارد فقط بدون إضافة أي تسعير إضافي للداتا
+    let priceNum = parseInt(currentHdd.price.toString().replace(/\D/g,'')) || 0;
+    localStorage.setItem('targetHDD', JSON.stringify({ 
+        name: currentHdd.name, 
+        maxGB: currentHdd.maxGB, 
+        basePrice: priceNum 
+    }));
+    localStorage.removeItem('userCart');
+    window.location.href = "data.html";
+}
+
+function buyEmpty() { 
+    window.open(`https://wa.me/201551855029?text=${encodeURIComponent('طلب هارد فاضي: ' + currentHdd.name)}`); 
+}
+
+function addToCart(item) { 
+    window.open(`https://wa.me/201551855029?text=${encodeURIComponent('طلب إكسسوار: ' + item.name)}`); 
+}
+</script>
+</body>
+</html>

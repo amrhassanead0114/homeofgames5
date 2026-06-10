@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home of Games - الرئيسية</title>
+    <style>
+        /* ستايل الخلفية الفخمة */
+        html, body {
+            overflow-x: hidden;
+            width: 100%;
+            margin: 0;
+            box-sizing: border-box;
+        }
+        *, *:before, *:after { box-sizing: inherit; }
+
+        body { 
+            background: #050505; 
+            display: flex; 
+            flex-direction: column;
+            justify-content: center; 
+            align-items: center; 
+            min-height: 100vh; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            direction: rtl;
+        }
+
+        /* عنوان الموقع - تحجيم مرن للموبايل */
+        .logo-area {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 0 15px;
+            animation: fadeIn 1.5s ease;
+        }
+        .logo-area h1 {
+            font-size: clamp(40px, 10vw, 70px);
+            color: #fff;
+            margin: 0;
+            text-shadow: 0 0 10px #00ff88, 0 0 40px #00ff88;
+            letter-spacing: 2px;
+            font-weight: 900;
+        }
+        .logo-area p {
+            color: #88ffaa;
+            font-size: clamp(14px, 4vw, 20px);
+            margin-top: 10px;
+            opacity: 0.8;
+            letter-spacing: 1px;
+        }
+
+        /* حاوية الكروت - مرونة كاملة للموبايل */
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            width: 100%;
+            max-width: 1200px;
+            padding: 20px;
+        }
+
+        /* الكروت - أحجام تناسب التليفون */
+        .box { 
+            width: 100%;
+            max-width: 320px; 
+            height: auto;
+            min-height: 300px;
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center; 
+            border-radius: 30px; 
+            text-decoration: none; 
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+            font-size: 28px; 
+            font-weight: bold; 
+            position: relative;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 2px solid transparent;
+        }
+
+        /* أيقونات الأقسام */
+        .icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            transition: 0.5s;
+        }
+
+        /* قسم الداتا - أخضر نيون */
+        .g { 
+            color: #00ff88; 
+            border-color: rgba(0, 255, 136, 0.2);
+            box-shadow: 0 0 15px rgba(0, 255, 136, 0.1); 
+        }
+        .g:hover, .g:active { 
+            transform: translateY(-10px) scale(1.02); 
+            border-color: #00ff88;
+            box-shadow: 0 0 40px rgba(0, 255, 136, 0.5); 
+            background: rgba(0, 255, 136, 0.05);
+        }
+
+        /* قسم الهاردات - أزرق نيون */
+        .a { 
+            color: #00eaff; 
+            border-color: rgba(0, 234, 255, 0.2);
+            box-shadow: 0 0 15px rgba(0, 234, 255, 0.1); 
+        }
+        .a:hover, .a:active { 
+            transform: translateY(-10px) scale(1.02); 
+            border-color: #00eaff;
+            box-shadow: 0 0 40px rgba(0, 234, 255, 0.5); 
+            background: rgba(0, 234, 255, 0.05);
+        }
+
+        /* نصوص إضافية داخل الكارت */
+        .sub-text {
+            font-size: 15px;
+            font-weight: normal;
+            margin-top: 12px;
+            opacity: 0.7;
+            color: #fff;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* تعديلات خاصة للشاشات الصغيرة جداً */
+        @media (max-width: 400px) {
+            .box { min-height: 260px; padding: 20px; }
+            .icon { font-size: 60px; }
+            .logo-area h1 { font-size: 38px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="logo-area">
+        <h1>Home of Games</h1>
+        <p>عالم الألعاب الشخصي يبدأ من هنا</p>
+    </div>
+
+    <div class="container">
+        <a href="data.html" class="box g">
+            <div class="icon">🎮</div>
+            <span>قسم الألعاب</span>
+            <div class="sub-text">استعراض أحدث الألعاب المتوفرة</div>
+        </a>
+
+        <a href="accessories.html" class="box a">
+            <div class="icon">💾</div>
+            <span>الهاردات</span>
+            <div class="sub-text">استعراض مساحات التخزين والملحقات</div>
+        </a>
+    </div>
+
+</body>
+</html>

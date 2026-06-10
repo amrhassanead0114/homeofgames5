@@ -1,0 +1,97 @@
+[
+  {
+    "name": "هارد 500 خارجي USB3 بالداتا",
+    "image": "https://m.media-amazon.com/images/I/71I1zdqo5xL._AC_UF894,1000_QL80_.jpg",
+    "price": "900"
+  },
+  {
+    "name": "هارد 500 كمبيوتر بالداتا",
+    "image": "https://m.media-amazon.com/images/I/61bby14KtyL.jpg",
+    "price": "750"
+  },
+  {
+    "name": "هارد 500 لاب بالداتا",
+    "image": "https://wan-is.com/public/storage/product_category/Webp/Orginal/93cfc3c3065b05eb65cdbbfb32b58372.webp",
+    "price": "750"
+  },
+  {
+    "name": "هارد 1 تيرا كمبيوتر بالداتا",
+    "image": "https://elhandasiya.com/wp-content/uploads/2025/01/61QLmASnXCL._AC_SY741_.jpg",
+    "price": "1800"
+  },
+  {
+    "name": "هارد 1 تيرا لاب بالداتا",
+    "image": "https://f.nooncdn.com/p/pzsku/Z7ADAC8EE87EE05453AB6Z/45/1757846407/4562ef71-572a-4355-a6b2-3b59145fbb10.jpg?width=800",
+    "price": "1750"
+  },
+  {
+    "name": "هارد 1 تيرا خارجي بالداتا ",
+    "image": "https://www.trust-eg.com/image/cache/catalog/Accessories/HDD/Western-Digital-External-2TB-My-Passport-Portable-Hard-Drive-USB-3.2-USB-C-WDBWML0020BGY-WESN-200x200.jpg",
+    "price": "1900"
+  },
+  {
+    "name": "هارد 2 تيرا كمبيوتر بالداتا",
+    "image": "https://egmoll.com/uploads/50/%D9%88%D9%8A%D8%B3%D8%AA%D8%B1%D9%86-%D8%AF%D9%8A%D8%AC%D9%8A%D8%AA%D8%A7%D9%84-%D9%87%D8%A7%D8%B1%D8%AF-%D8%AF%D9%8A%D8%B3%D9%83-HDD-%D8%AF%D8%A7%D8%AE%D9%84%D9%8A-2-%D8%AA%D9%8A%D8%B1%D8%A7-%D8%A8%D8%A7%D9%8A%D8%AA-WD20EZRZ-%D8%A7%D8%B2%D8%B1%D9%82.webp",
+    "price": "2700"
+  },
+  {
+    "name": "هارد 2 تيرا لاب بالداتا",
+    "image": "https://techmisr.com/wp-content/uploads/2024/07/western-digital-blue-2tb-2-5-inch-internal-laptop-hard-drive-3.jpg",
+    "price": "3300"
+  },
+  {
+    "name": "هارد 2 تيرا خارجي بالداتا",
+    "image": "https://cdn.shantaweb.com/thumbnails/big/products_1701105703_7022.jpg",
+    "price": "3400"
+  },
+  {
+    "name": "دراع ps4 ",
+    "image": "data:image/jpeg;base64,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",
+    "price": "600"
+  },
+  {
+    "name": "دراع سلك كمبيوتر",
+    "image": "https://eg.jumia.is/unsafe/fit-in/500x500/filters:fill(white)/product/89/43427/1.jpg?1846",
+    "price": "300"
+  },
+  {
+    "name": "ماوس rgp",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQmutVUCgDDy4gn5lF_VnvJNLVQwN-HPhCDQg&s",
+    "price": "100"
+  },
+  {
+    "name": "دونجل واي فاي",
+    "image": "https://m.media-amazon.com/images/I/51EZmloufUL._AC_UF894,1000_QL80_.jpg",
+    "price": "100"
+  },
+  {
+    "name": "هارد 320 لاب بالداتا",
+    "image": "https://altyseer.com/wp-content/uploads/2019/11/8589484-4adda8ecb6.jpg",
+    "price": "500"
+  },
+  {
+    "name": "هارد 320 خارجي بالداتا",
+    "image": "https://cdn.shantaweb.com/thumbnails/big/products_1751770543_4656.jpg",
+    "price": "650"
+  },
+  {
+    "name": "هارد 3 تيرا بالداتا",
+    "image": "https://m.media-amazon.com/images/I/81ZYCpaMztL._AC_UF894,1000_QL80_.jpg",
+    "price": "3600"
+  },
+  {
+    "name": "هارد 4 تيرا بالداتا ",
+    "image": "https://elhandasiya.com/wp-content/uploads/2025/01/565530_2245_draft.jpg",
+    "price": "4700"
+  },
+  {
+    "name": "هارد 250 داخلي بالالعاب ",
+    "image": "https://ke.jumia.is/unsafe/fit-in/500x500/filters:fill(white)/product/83/627376/1.jpg?9028",
+    "price": "350"
+  },
+  {
+    "name": "هارد 250 خارجي ",
+    "image": "https://cdn.shantaweb.com/thumbnails/big/products_1751770543_4656.jpg",
+    "price": "500"
+  }
+]
